@@ -1,0 +1,13 @@
+{
+  "name": "meeting-recorder-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline, private meeting notes: record/upload audio, get a summary, action items, decisions, and a follow-up email — all computed locally with zero AI/APIs.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

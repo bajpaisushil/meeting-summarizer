@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meeting Recorder · Action Items (offline)</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🎙️</span>
+        <div>
+          <h1>Meeting Recorder</h1>
+          <p class="tag">Record or paste → summary, tasks, decisions &amp; a follow-up email</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="privacy" title="Nothing is uploaded. No AI, no API, no network.">🔒 100% offline</span>
+        <button id="themeToggle" class="ghost" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- INPUT -->
+      <section class="panel" id="inputPanel">
+        <div class="actions-row">
+          <button id="recordBtn" class="record">
+            <span class="dot"></span><span id="recordLabel">Record meeting</span>
+          </button>
+          <button id="uploadBtn" class="secondary">🎧 Upload audio</button>
+          <button id="sampleBtn" class="secondary">✨ Load sample</button>
+          <input type="file" id="fileInput" accept="audio/*" hidden />
+        </div>
+
+        <audio id="player" controls class="hidden"></audio>
+        <p id="status" class="status"></p>
+
+        <label class="field-label" for="transcript">Transcript <span class="muted">(editable)</span></label>
+        <textarea
+          id="transcript"
+          rows="10"
+          placeholder="Record or dictate above, upload audio and type what was said, or paste an existing transcript here.
+
+Tip: prefix lines with a speaker name to get owner attribution, e.g.
+Alice: Let's ship the beta by Friday.
+Bob: I'll write the release notes."
+        ></textarea>
+
+        <div class="panel-actions">
+          <span id="charCount" class="muted"></span>
+          <button id="analyzeBtn" class="primary">Analyze meeting →</button>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="panel hidden" id="resultsPanel">
+        <div class="result-head">
+          <div>
+            <h2 id="rTitle">Meeting title</h2>
+            <p id="rTldr" class="tldr"></p>
+          </div>
+          <span id="rSentiment" class="chip"></span>
+        </div>
+        <div id="rTopics" class="topics"></div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>📌 Summary</h3>
+            <ul id="rSummary" class="bullets"></ul>
+          </div>
+
+          <div class="card">
+            <h3>✅ Action items <span id="taskCount" class="count"></span></h3>
+            <div id="rTasks" class="tasks"></div>
+          </div>
+
+          <div class="card">
+            <h3>⚖️ Decisions</h3>
+            <div id="rDecisions" class="decisions"></div>
+          </div>
+
+          <div class="card">
+            <h3>❓ Open questions &amp; risks</h3>
+            <ul id="rQuestions" class="bullets"></ul>
+          </div>
+        </div>
+
+        <div class="card email-card">
+          <div class="email-head">
+            <h3>✉️ Follow-up email</h3>
+            <div class="email-tools">
+              <select id="toneSelect" title="Email tone">
+                <option>Professional</option>
+                <option>Friendly</option>
+                <option>Concise</option>
+                <option>Formal</option>
+              </select>
+            </div>
+          </div>
+          <input id="emailSubject" class="email-subject" />
+          <textarea id="emailBody" rows="14" class="email-body"></textarea>
+          <div class="email-actions">
+            <button id="copyEmail" class="secondary small">📋 Copy email</button>
+            <button id="mailtoBtn" class="secondary small">📧 Open in mail</button>
+            <button id="downloadMd" class="secondary small">⬇️ Download notes (.md)</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <footer>
+      Recording, transcription hints, and all analysis run in your browser with plain JavaScript —
+      <strong>no AI, no API, no network</strong>. Live dictation uses your browser's built-in speech
+      engine only if available.
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
